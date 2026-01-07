@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stay Active</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>⏳ Stay Active</h2>
+    <p id="timer">10:00</p>
+
+    <div class="content">
+      <p>💡 Did you know? The human brain uses 20% of the body's energy.</p>
+      <p>Scroll down and tap to stay active!</p>
+      <p>Fun fact: Honey never spoils.</p>
+      <p>Tip: Drink water regularly.</p>
+      <p>Quote: “Stay positive, work hard, make it happen.”</p>
+      <!-- Add more content if you want -->
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Session Complete</title>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Session Completed!</h1>
+    <p>You are now entered into the lucky draw.</p>
+    <p>Your Entry ID:</p>
+    <h3 id="entry"></h3>
+    <button onclick="goHome()">Back to Home</button>
+  </div>
+  <script>
+    let entryId = "LT-" + Date.now().toString().slice(-6);
+    localStorage.setItem("lastSession", Date.now());
+    document.getElementById("entry").innerText = entryId;
+
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rules & Terms</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📜 Rules & Terms</h1>
+    <h3>Lucky Draw Rules:</h3>
+    <ul>
+      <li>1 session = 1 entry</li>
+      <li>Winner chosen manually weekly</li>
+      <li>Prizes are custom and not guaranteed</li>
+      <li>18+ users only</li>
+      <li>Decisions are final</li>
+    </ul>
+    <h3>Legal Disclaimer:</h3>
+    <p>This app is for entertainment purposes only. Ads are part of the experience. Participation does not guarantee any prize or cash.</p>
+    <button onclick="goHome()">Back to Home</button>
+  </div>
+  <script>
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff3e0;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+button {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+button:hover {
+  background-color: #e68a00;
+}
+
+ul {
+  text-align: left;
+  display: inline-block;
+}
+.content {
+  margin-top: 20px;
+  max-height: 400px;
+  overflow-y: scroll;
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #ff9800;
+  border-radius: 8px;
+}
+let totalTime = 600; // 10 minutes
+let lastActivity = Date.now();
+let active = true;
+
+function startSession() {
+  localStorage.setItem("time", totalTime);
+  window.location.href = "content.html";
+}
+
+if (document.getElementById("timer")) {
+  let timerDisplay = document.getElementById("timer");
+
+  document.addEventListener("mousemove", () => lastActivity = Date.now());
+  document.addEventListener("scroll", () => lastActivity = Date.now());
+  document.addEventListener("click", () => lastActivity = Date.now());
+
+  let interval = setInterval(() => {
+    if (document.hidden) return;
+
+    let diff = (Date.now() - lastActivity) / 1000;
+
+    if (diff < 15) { // user active in last 15 seconds
+      totalTime--;
+      let min = Math.floor(totalTime / 60);
+      let sec = totalTime % 60;
+      timerDisplay.innerText = `${min}:${sec < 10 ? "0" + sec : sec}`;
+
+      if (totalTime <= 0) {
+        clearInterval(interval);
+        window.location.href = "success.html";
+      }
+    }
+  }, 1000);
+}
+{
+  "name": "Lucky Time",
+  "short_name": "LuckyTime",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff9800",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
